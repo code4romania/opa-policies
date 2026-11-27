@@ -2,7 +2,8 @@
 .terraform/
 .terraform.lock.hcl
 *.tfplan
-tfplan
+# Anchored: a bare `tfplan` would also ignore terraform/lib/tfplan/.
+/terraform/fixtures/*/tfplan
 terraform.tfstate*
 
 # OPA / editor / OS

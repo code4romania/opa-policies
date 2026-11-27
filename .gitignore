@@ -1,13 +1,13 @@
-_build
-_tracks
+# Terraform working files created when regenerating fixtures
+.terraform/
+.terraform.lock.hcl
+*.tfplan
+tfplan
+terraform.tfstate*
 
-opa-debug-js
-
-*.opp
-*.opx
-*.opx.broken
-*.dump
-*.api
-*.api-txt
-*.exe
-*.log
+# OPA / editor / OS
+coverage.json
+.opa/
+.idea/
+.vscode/
+.DS_Store

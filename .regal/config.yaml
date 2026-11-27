@@ -1,0 +1,29 @@
+project:
+  rego-version: 1
+
+rules:
+  idiomatic:
+    directory-package-mismatch:
+      level: error
+      exclude-test-suffix: true
+      ignore:
+        files:
+          # Terrakube requires every bundle to use `package terraform.analysis`,
+          # so bundle packages cannot mirror their directory.
+          - terraform/bundles/**
+    prefer-string-interpolation:
+      # String interpolation needs a recent OPA. sprintf keeps the policies
+      # working on whatever OPA 1.x version a Terrakube executor runs.
+      level: ignore
+    no-defined-entrypoint:
+      # Terrakube always queries `data.terraform.analysis`. All bundles share
+      # that package, and OPA rejects a package annotation declared in more
+      # than one file, so it cannot be marked as an entrypoint.
+      level: ignore
+
+  imports:
+    unresolved-reference:
+      level: error
+      except-paths:
+        # Policy set inputs, injected by Terrakube at evaluation time.
+        - data.terrakube.inputs

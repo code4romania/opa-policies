@@ -1,0 +1,39 @@
+{
+  "bundles/aws/security": {
+    "deny": [
+      "aws_iam_admin_policy_attached",
+      "aws_iam_policy_full_admin",
+      "aws_rds_publicly_accessible",
+      "aws_rds_storage_unencrypted",
+      "aws_s3_public_access_block_disabled",
+      "aws_s3_public_acl",
+      "aws_sg_all_ports_open_to_internet",
+      "aws_sg_db_port_open_to_internet",
+      "aws_sg_rdp_open_to_internet",
+      "aws_sg_ssh_open_to_internet"
+    ],
+    "warn": [
+      "aws_cloudfront_insecure_viewer_protocol",
+      "aws_cloudfront_tls_outdated",
+      "aws_ebs_unencrypted",
+      "aws_ec2_imdsv2_not_required",
+      "aws_lb_listener_http_without_redirect",
+      "aws_rds_backup_retention_short",
+      "aws_rds_deletion_protection_disabled"
+    ]
+  },
+  "bundles/common/regions": {
+    "deny": [
+      "region_aws_provider_not_allowed",
+      "region_aws_resource_not_allowed"
+    ],
+    "warn": [
+      "region_aws_provider_unresolved"
+    ]
+  },
+  "bundles/common/tagging": {
+    "deny": [
+      "tags_aws_missing_required"
+    ]
+  }
+}

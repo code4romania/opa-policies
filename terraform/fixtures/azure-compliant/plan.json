@@ -1,0 +1,385 @@
+{
+  "//": "Hand-written: azurerm needs real credentials to plan. A layout like terraform-azure-website-factory that every bundle should accept.",
+  "format_version": "1.2",
+  "terraform_version": "1.17.2",
+  "variables": {
+    "region": {
+      "value": "North Europe"
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.main",
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "fixture",
+          "location": "northeurope",
+          "tags": {
+            "app": "fixture",
+            "env": "production"
+          }
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_storage_account.media",
+      "mode": "managed",
+      "type": "azurerm_storage_account",
+      "name": "media",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "fixturemedia",
+          "location": "northeurope",
+          "account_tier": "Standard",
+          "account_replication_type": "LRS",
+          "https_traffic_only_enabled": true,
+          "min_tls_version": "TLS1_2",
+          "allow_nested_items_to_be_public": false,
+          "tags": {
+            "app": "fixture",
+            "env": "production"
+          }
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_storage_container.media",
+      "mode": "managed",
+      "type": "azurerm_storage_container",
+      "name": "media",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "media",
+          "container_access_type": "private"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server.main",
+      "mode": "managed",
+      "type": "azurerm_postgresql_flexible_server",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "fixture",
+          "location": "northeurope",
+          "version": "16",
+          "sku_name": "B_Standard_B1ms",
+          "public_network_access_enabled": false,
+          "backup_retention_days": 30,
+          "tags": {
+            "app": "fixture",
+            "env": "production"
+          }
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server_firewall_rule.office",
+      "mode": "managed",
+      "type": "azurerm_postgresql_flexible_server_firewall_rule",
+      "name": "office",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "office",
+          "start_ip_address": "203.0.113.10",
+          "end_ip_address": "203.0.113.10"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_linux_web_app.main",
+      "mode": "managed",
+      "type": "azurerm_linux_web_app",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "fixture",
+          "location": "northeurope",
+          "https_only": true,
+          "site_config": [
+            {
+              "minimum_tls_version": "1.2",
+              "ftps_state": "Disabled",
+              "always_on": true
+            }
+          ],
+          "tags": {
+            "app": "fixture",
+            "env": "production"
+          }
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.main",
+      "mode": "managed",
+      "type": "azurerm_network_security_group",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "fixture",
+          "location": "northeurope",
+          "tags": {
+            "app": "fixture",
+            "env": "production"
+          },
+          "security_rule": [
+            {
+              "name": "https",
+              "priority": 100,
+              "direction": "Inbound",
+              "access": "Allow",
+              "protocol": "Tcp",
+              "source_address_prefix": "Internet",
+              "source_address_prefixes": [],
+              "source_port_range": "*",
+              "destination_address_prefix": "*",
+              "destination_port_range": "443",
+              "destination_port_ranges": []
+            },
+            {
+              "name": "internal-ssh",
+              "priority": 110,
+              "direction": "Inbound",
+              "access": "Allow",
+              "protocol": "Tcp",
+              "source_address_prefix": "VirtualNetwork",
+              "source_address_prefixes": [],
+              "source_port_range": "*",
+              "destination_address_prefix": "*",
+              "destination_port_range": "22",
+              "destination_port_ranges": []
+            }
+          ]
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_private_dns_zone.db",
+      "mode": "managed",
+      "type": "azurerm_private_dns_zone",
+      "name": "db",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "fixture.postgres.database.azure.com",
+          "tags": {
+            "app": "fixture",
+            "env": "production"
+          }
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_communication_service.mail",
+      "mode": "managed",
+      "type": "azurerm_communication_service",
+      "name": "mail",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "fixture",
+          "data_location": "Europe",
+          "tags": {
+            "app": "fixture",
+            "env": "production"
+          }
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "azurerm": {
+        "name": "azurerm",
+        "full_name": "registry.terraform.io/hashicorp/azurerm",
+        "version_constraint": "~> 4.48",
+        "expressions": {
+          "features": [
+            {}
+          ]
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.main",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "main",
+          "provider_config_key": "azurerm",
+          "expressions": {},
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_storage_account.media",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "media",
+          "provider_config_key": "azurerm",
+          "expressions": {},
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_storage_container.media",
+          "mode": "managed",
+          "type": "azurerm_storage_container",
+          "name": "media",
+          "provider_config_key": "azurerm",
+          "expressions": {},
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_postgresql_flexible_server.main",
+          "mode": "managed",
+          "type": "azurerm_postgresql_flexible_server",
+          "name": "main",
+          "provider_config_key": "azurerm",
+          "expressions": {},
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_postgresql_flexible_server_firewall_rule.office",
+          "mode": "managed",
+          "type": "azurerm_postgresql_flexible_server_firewall_rule",
+          "name": "office",
+          "provider_config_key": "azurerm",
+          "expressions": {},
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_linux_web_app.main",
+          "mode": "managed",
+          "type": "azurerm_linux_web_app",
+          "name": "main",
+          "provider_config_key": "azurerm",
+          "expressions": {},
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_network_security_group.main",
+          "mode": "managed",
+          "type": "azurerm_network_security_group",
+          "name": "main",
+          "provider_config_key": "azurerm",
+          "expressions": {},
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_private_dns_zone.db",
+          "mode": "managed",
+          "type": "azurerm_private_dns_zone",
+          "name": "db",
+          "provider_config_key": "azurerm",
+          "expressions": {},
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_communication_service.mail",
+          "mode": "managed",
+          "type": "azurerm_communication_service",
+          "name": "mail",
+          "provider_config_key": "azurerm",
+          "expressions": {},
+          "schema_version": 0
+        }
+      ]
+    }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

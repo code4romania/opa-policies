@@ -1,0 +1,36 @@
+{
+  "bundles/azure/security": {
+    "deny": [
+      "azure_nsg_all_ports_open_to_internet",
+      "azure_nsg_db_port_open_to_internet",
+      "azure_nsg_rdp_open_to_internet",
+      "azure_nsg_ssh_open_to_internet",
+      "azure_postgresql_firewall_open_to_internet",
+      "azure_storage_container_public"
+    ],
+    "warn": [
+      "azure_app_service_ftps_allowed",
+      "azure_app_service_https_only_disabled",
+      "azure_app_service_tls_outdated",
+      "azure_postgresql_allow_azure_services",
+      "azure_storage_https_only_disabled",
+      "azure_storage_tls_outdated"
+    ]
+  },
+  "bundles/common/regions": {
+    "deny": [
+      "region_azure_location_not_allowed"
+    ]
+  },
+  "bundles/common/tagging": {
+    "deny": [
+      "tags_azure_missing_required"
+    ]
+  },
+  "bundles/common/stateful_changes": {
+    "deny": [
+      "stateful_resource_delete",
+      "stateful_resource_replace"
+    ]
+  }
+}

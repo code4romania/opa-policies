@@ -1,0 +1,7 @@
+{
+  "bundles/common/regions": {
+    "deny": [
+      "region_aws_resource_not_allowed"
+    ]
+  }
+}

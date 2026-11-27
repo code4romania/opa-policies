@@ -1,0 +1,49 @@
+name: Terraform policies
+
+on:
+  pull_request:
+    paths:
+      - terraform/**
+      - .regal/**
+      - .github/workflows/terraform-policies.yml
+  push:
+    branches:
+      - main
+    paths:
+      - terraform/**
+      - .regal/**
+      - .github/workflows/terraform-policies.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Lint and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up OPA
+        uses: open-policy-agent/setup-opa@v2.4.0
+        with:
+          # Keep in sync with the OPA version pinned on the Terrakube policy sets.
+          version: 1.23
+
+      - name: Set up Regal
+        uses: open-policy-agent/setup-regal@v2.0.0
+        with:
+          version: 0.43
+
+      # Terrakube loads <repo root>/lib before looking for the lib/ next to a
+      # bundle, so a root-level lib/ would silently replace terraform/lib/.
+      - name: Guard against a root lib/ directory
+        run: |
+          if [ -d lib ]; then
+            echo "::error::A root-level lib/ directory shadows terraform/lib/ in Terrakube. Move it under its domain directory."
+            exit 1
+          fi
+
+      - name: Check formatting, lint, compile, unit tests and fixtures
+        run: make -C terraform all

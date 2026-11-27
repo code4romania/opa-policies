@@ -1,0 +1,453 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.17.2",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_acm_certificate.cdn",
+          "mode": "managed",
+          "type": "aws_acm_certificate",
+          "name": "cdn",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "certificate_authority_arn": null,
+            "certificate_body": null,
+            "certificate_chain": null,
+            "domain_name": "fixture.example.org",
+            "domain_validation_options": [
+              {
+                "domain_name": "fixture.example.org"
+              }
+            ],
+            "early_renewal_duration": null,
+            "private_key": null,
+            "private_key_wo": null,
+            "private_key_wo_version": null,
+            "region": "us-east-1",
+            "subject_alternative_names": [
+              "fixture.example.org"
+            ],
+            "tags": null,
+            "tags_all": {
+              "app": "fixture",
+              "env": "production"
+            },
+            "validation_method": "DNS",
+            "validation_option": []
+          },
+          "sensitive_values": {
+            "domain_validation_options": [
+              {}
+            ],
+            "options": [],
+            "private_key": true,
+            "renewal_summary": [],
+            "subject_alternative_names": [
+              false
+            ],
+            "tags_all": {},
+            "validation_emails": [],
+            "validation_option": []
+          },
+          "identity_schema_version": 0,
+          "identity": {
+            "arn": null
+          }
+        },
+        {
+          "address": "aws_s3_bucket.elsewhere",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "elsewhere",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "fixture-elsewhere",
+            "force_destroy": false,
+            "region": "us-west-2",
+            "tags": null,
+            "tags_all": {
+              "app": "fixture",
+              "env": "production"
+            },
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "cors_rule": [],
+            "grant": [],
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "replication_configuration": [],
+            "server_side_encryption_configuration": [],
+            "tags_all": {},
+            "versioning": [],
+            "website": []
+          },
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": null,
+            "bucket": null,
+            "region": null
+          }
+        },
+        {
+          "address": "aws_s3_bucket.home",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "home",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "fixture-home",
+            "force_destroy": false,
+            "region": "eu-west-1",
+            "tags": null,
+            "tags_all": {
+              "app": "fixture",
+              "env": "production"
+            },
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "cors_rule": [],
+            "grant": [],
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "replication_configuration": [],
+            "server_side_encryption_configuration": [],
+            "tags_all": {},
+            "versioning": [],
+            "website": []
+          },
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": null,
+            "bucket": null,
+            "region": null
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_acm_certificate.cdn",
+      "mode": "managed",
+      "type": "aws_acm_certificate",
+      "name": "cdn",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "certificate_authority_arn": null,
+          "certificate_body": null,
+          "certificate_chain": null,
+          "domain_name": "fixture.example.org",
+          "domain_validation_options": [
+            {
+              "domain_name": "fixture.example.org"
+            }
+          ],
+          "early_renewal_duration": null,
+          "private_key": null,
+          "private_key_wo": null,
+          "private_key_wo_version": null,
+          "region": "us-east-1",
+          "subject_alternative_names": [
+            "fixture.example.org"
+          ],
+          "tags": null,
+          "tags_all": {
+            "app": "fixture",
+            "env": "production"
+          },
+          "validation_method": "DNS",
+          "validation_option": []
+        },
+        "after_unknown": {
+          "arn": true,
+          "domain_validation_options": [
+            {
+              "resource_record_name": true,
+              "resource_record_type": true,
+              "resource_record_value": true
+            }
+          ],
+          "id": true,
+          "key_algorithm": true,
+          "not_after": true,
+          "not_before": true,
+          "options": true,
+          "pending_renewal": true,
+          "renewal_eligibility": true,
+          "renewal_summary": true,
+          "status": true,
+          "subject_alternative_names": [
+            false
+          ],
+          "tags_all": {},
+          "type": true,
+          "validation_emails": true,
+          "validation_option": []
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "domain_validation_options": [
+            {}
+          ],
+          "options": [],
+          "private_key": true,
+          "renewal_summary": [],
+          "subject_alternative_names": [
+            false
+          ],
+          "tags_all": {},
+          "validation_emails": [],
+          "validation_option": []
+        },
+        "after_identity": {
+          "arn": null
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket.elsewhere",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "elsewhere",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "fixture-elsewhere",
+          "force_destroy": false,
+          "region": "us-west-2",
+          "tags": null,
+          "tags_all": {
+            "app": "fixture",
+            "env": "production"
+          },
+          "timeouts": null
+        },
+        "after_unknown": {
+          "acceleration_status": true,
+          "acl": true,
+          "arn": true,
+          "bucket_domain_name": true,
+          "bucket_namespace": true,
+          "bucket_prefix": true,
+          "bucket_region": true,
+          "bucket_regional_domain_name": true,
+          "cors_rule": true,
+          "grant": true,
+          "hosted_zone_id": true,
+          "id": true,
+          "lifecycle_rule": true,
+          "logging": true,
+          "object_lock_configuration": true,
+          "object_lock_enabled": true,
+          "policy": true,
+          "replication_configuration": true,
+          "request_payer": true,
+          "server_side_encryption_configuration": true,
+          "tags_all": {},
+          "versioning": true,
+          "website": true,
+          "website_domain": true,
+          "website_endpoint": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "cors_rule": [],
+          "grant": [],
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "replication_configuration": [],
+          "server_side_encryption_configuration": [],
+          "tags_all": {},
+          "versioning": [],
+          "website": []
+        },
+        "after_identity": {
+          "account_id": null,
+          "bucket": null,
+          "region": null
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket.home",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "home",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "fixture-home",
+          "force_destroy": false,
+          "region": "eu-west-1",
+          "tags": null,
+          "tags_all": {
+            "app": "fixture",
+            "env": "production"
+          },
+          "timeouts": null
+        },
+        "after_unknown": {
+          "acceleration_status": true,
+          "acl": true,
+          "arn": true,
+          "bucket_domain_name": true,
+          "bucket_namespace": true,
+          "bucket_prefix": true,
+          "bucket_region": true,
+          "bucket_regional_domain_name": true,
+          "cors_rule": true,
+          "grant": true,
+          "hosted_zone_id": true,
+          "id": true,
+          "lifecycle_rule": true,
+          "logging": true,
+          "object_lock_configuration": true,
+          "object_lock_enabled": true,
+          "policy": true,
+          "replication_configuration": true,
+          "request_payer": true,
+          "server_side_encryption_configuration": true,
+          "tags_all": {},
+          "versioning": true,
+          "website": true,
+          "website_domain": true,
+          "website_endpoint": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "cors_rule": [],
+          "grant": [],
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "replication_configuration": [],
+          "server_side_encryption_configuration": [],
+          "tags_all": {},
+          "versioning": [],
+          "website": []
+        },
+        "after_identity": {
+          "account_id": null,
+          "bucket": null,
+          "region": null
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "version_constraint": "~> 6.16",
+        "expressions": {
+          "access_key": {
+            "constant_value": "mock"
+          },
+          "default_tags": [
+            {
+              "tags": {
+                "constant_value": {
+                  "app": "fixture",
+                  "env": "production"
+                }
+              }
+            }
+          ],
+          "region": {
+            "constant_value": "eu-west-1"
+          },
+          "secret_key": {
+            "constant_value": "mock"
+          },
+          "skip_credentials_validation": {
+            "constant_value": true
+          },
+          "skip_metadata_api_check": {
+            "constant_value": true
+          },
+          "skip_requesting_account_id": {
+            "constant_value": true
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_acm_certificate.cdn",
+          "mode": "managed",
+          "type": "aws_acm_certificate",
+          "name": "cdn",
+          "provider_config_key": "aws",
+          "expressions": {
+            "domain_name": {
+              "constant_value": "fixture.example.org"
+            },
+            "region": {
+              "constant_value": "us-east-1"
+            },
+            "validation_method": {
+              "constant_value": "DNS"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket.elsewhere",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "elsewhere",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "constant_value": "fixture-elsewhere"
+            },
+            "region": {
+              "constant_value": "us-west-2"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket.home",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "home",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "constant_value": "fixture-home"
+            }
+          },
+          "schema_version": 0
+        }
+      ]
+    }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}
